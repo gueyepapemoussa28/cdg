@@ -1,0 +1,530 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CdG — Guide Novice · Babylamp & BSC</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Segoe UI',Arial,sans-serif;background:#f0f4f8;color:#1a202c;font-size:14px;line-height:1.7}
+.topbar{background:#1a365d;color:#fff;padding:12px 24px;position:sticky;top:0;z-index:100;box-shadow:0 2px 8px rgba(0,0,0,0.2);display:flex;align-items:center;gap:12px}
+.topbar h1{font-size:15px;font-weight:600;color:#90cdf4}
+.topbar span{font-size:12px;color:#718096;margin-left:auto}
+.nav{display:flex;gap:8px;flex-wrap:wrap;background:#2d3748;padding:10px 24px}
+.nav button{background:rgba(255,255,255,0.1);border:1px solid rgba(255,255,255,0.2);color:#e2e8f0;padding:6px 16px;border-radius:20px;cursor:pointer;font-size:12px;font-weight:600;transition:all 0.2s}
+.nav button:hover,.nav button.on{background:#fff;color:#1a365d}
+.content{max-width:860px;margin:0 auto;padding:24px 20px 80px}
+.pg{display:none}.pg.on{display:block}
+.hero{text-align:center;padding:28px 0 12px}
+.hero .big{font-size:32px;font-weight:800;color:#1a365d}
+.hero .sub{font-size:14px;color:#718096;margin-top:6px}
+h2{font-size:18px;font-weight:700;color:#1a365d;margin:22px 0 10px;padding-left:12px;border-left:4px solid #3182ce}
+h3{font-size:14px;font-weight:700;color:#2d3748;margin:14px 0 6px}
+p{margin:8px 0;line-height:1.8}
+ul{padding-left:20px;line-height:2.1;font-size:14px}
+.card{background:#fff;border-radius:12px;padding:18px;margin:12px 0;box-shadow:0 1px 4px rgba(0,0,0,0.08)}
+.card-blue{background:#ebf8ff;border:1px solid #bee3f8;border-radius:12px;padding:16px;margin:12px 0}
+.card-green{background:#f0fff4;border:1px solid #9ae6b4;border-radius:12px;padding:16px;margin:12px 0}
+.card-yellow{background:#fffff0;border:1px solid #f6e05e;border-radius:12px;padding:16px;margin:12px 0}
+.card-red{background:#fff5f5;border:1px solid #feb2b2;border-radius:12px;padding:16px;margin:10px 0}
+.fav{display:inline-block;background:#c6f6d5;color:#276749;font-weight:700;padding:2px 10px;border-radius:20px;font-size:12px}
+.def{display:inline-block;background:#fed7d7;color:#9b2c2c;font-weight:700;padding:2px 10px;border-radius:20px;font-size:12px}
+.step{display:flex;gap:14px;align-items:flex-start;margin:12px 0}
+.num{background:#3182ce;color:#fff;width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;flex-shrink:0;margin-top:2px}
+.cause{border-radius:10px;padding:14px 16px;margin:10px 0;border-left:5px solid}
+.cause-p{background:#fff5f5;border-color:#e53e3e}
+.cause-q{background:#ebf8ff;border-color:#3182ce}
+.cause-v{background:#f0fff4;border-color:#38a169}
+.cause h4{font-size:14px;font-weight:700;margin-bottom:6px}
+.cause-p h4{color:#9b2c2c}
+.cause-q h4{color:#2c5282}
+.cause-v h4{color:#276749}
+.fm{background:#2d3748;color:#e2e8f0;font-family:'Courier New',monospace;font-size:13px;padding:12px 16px;border-radius:8px;margin:8px 0;line-height:2}
+.fm .r{color:#fc8181;font-weight:700}
+.fm .g{color:#68d391;font-weight:700}
+.sep{height:1px;background:#e2e8f0;margin:20px 0}
+.flow{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:10px 0}
+.box{background:#fff;border:1.5px solid #cbd5e0;border-radius:8px;padding:8px 14px;font-size:13px;font-weight:700;text-align:center}
+.box-red{background:#fff5f5;border-color:#e53e3e;color:#9b2c2c}
+.box-green{background:#f0fff4;border-color:#38a169;color:#276749}
+.box-blue{background:#ebf8ff;border-color:#3182ce;color:#2c5282}
+.box-amber{background:#fffbeb;border-color:#d97706;color:#92400e}
+.arr{color:#a0aec0;font-size:22px;font-weight:300}
+.level{border-radius:10px;padding:12px 16px;margin:6px 0;border:1.5px solid;position:relative}
+.level-lbl{position:absolute;right:12px;top:50%;transform:translateY(-50%);font-size:11px;font-weight:700;padding:3px 8px;border-radius:20px}
+.l1{background:#fff5f5;border-color:#e53e3e;color:#1a202c}
+.l2{background:#fffbeb;border-color:#d97706;color:#1a202c}
+.l3{background:#f0fff4;border-color:#38a169;color:#1a202c}
+.l4{background:#ebf8ff;border-color:#3182ce;color:#1a202c}
+.l5{background:#f7fafc;border-color:#718096;color:#1a202c}
+.ecart-lbl{font-size:12px;font-weight:700;text-align:center;padding:6px;border-radius:6px;margin:4px 0}
+.ecart-def{background:#fed7d7;color:#9b2c2c}
+.ecart-fav{background:#c6f6d5;color:#276749}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.grid4{display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:10px}
+table{width:100%;border-collapse:collapse;font-size:13px;margin:10px 0}
+th{background:#2b4c7e;color:#fff;padding:9px 12px;text-align:left;font-size:12px;font-weight:600}
+td{padding:8px 12px;border-bottom:1px solid #e2e8f0}
+tr:nth-child(even) td{background:#f7fafc}
+.tr-tot td{background:#2d3748!important;color:#fff!important;font-weight:700;border-top:2px solid #1a365d}
+.insight{background:#f7fafc;border-radius:8px;border-left:4px solid #3182ce;padding:12px 16px;margin:12px 0;font-size:13px}
+.tag{display:inline-block;padding:2px 10px;border-radius:20px;font-size:11px;font-weight:700}
+.tag-p{background:#fed7d7;color:#9b2c2c}
+.tag-q{background:#bee3f8;color:#2c5282}
+.tag-v{background:#c6f6d5;color:#276749}
+@media(max-width:600px){.grid2,.grid4{grid-template-columns:1fr}.flow{flex-direction:column;align-items:flex-start}.nav button{font-size:11px;padding:5px 12px}}
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <h1>📘 CdG Guide Novice — Babylamp & BSC</h1>
+  <span>M2 CCA · Examen 3h</span>
+</div>
+
+<div class="nav">
+  <button class="on" onclick="go('a',this)">① Le concept</button>
+  <button onclick="go('b',this)">② Les 3 causes</button>
+  <button onclick="go('c',this)">③ Babylamp pas à pas</button>
+  <button onclick="go('d',this)">④ CI — les 4 niveaux</button>
+  <button onclick="go('e',this)">⑤ BSC Dossier 2</button>
+</div>
+
+<div class="content">
+
+<!-- ===== PAGE A ===== -->
+<div id="pa" class="pg on">
+  <div class="hero">
+    <div class="big">C'est quoi le contrôle budgétaire ?</div>
+    <div class="sub">Commence ici. La logique avant les formules.</div>
+  </div>
+
+  <div class="card-blue">
+    <strong style="font-size:16px">En une phrase :</strong><br><br>
+    Tu prévois un budget. La réalité arrive. Tu compares. Tu expliques <em>pourquoi</em> c'est différent.<br><br>
+    C'est tout. Le reste, c'est de la technique pour isoler les causes.
+  </div>
+
+  <div class="sep"></div>
+  <h2>L'analogie qui explique tout</h2>
+
+  <p>Imagine que tu pars en voyage en voiture. Tu prévois :</p>
+  <div class="card">
+    <div class="flow">
+      <div class="box">500 km</div>
+      <div class="arr">×</div>
+      <div class="box">0,1 L/km</div>
+      <div class="arr">×</div>
+      <div class="box">100 F/L</div>
+      <div class="arr">=</div>
+      <div class="box-blue">5 000 F de carburant</div>
+    </div>
+  </div>
+
+  <p>Mais en réalité tu dépenses <strong>6 050 F</strong>. Pourquoi ? Il y a toujours exactement <strong>3 raisons possibles :</strong></p>
+
+  <div class="cause cause-p">
+    <h4>🔴 Cause 1 — Le PRIX a changé</h4>
+    <p>Le carburant était plus cher que prévu (110 F/L au lieu de 100 F/L)</p>
+  </div>
+  <div class="cause cause-q">
+    <h4>🔵 Cause 2 — L'EFFICACITÉ a changé</h4>
+    <p>La voiture consommait plus que prévu (0,11 L/km au lieu de 0,1 L/km) — peut-être la clim, une crevaison...</p>
+  </div>
+  <div class="cause cause-v">
+    <h4>🟢 Cause 3 — Le VOLUME a changé</h4>
+    <p>Tu as fait plus de kilomètres que prévu (550 km au lieu de 500 km)</p>
+  </div>
+
+  <div class="card-green" style="margin-top:16px">
+    <strong style="font-size:15px">La révélation :</strong><br><br>
+    Dans <em>tout</em> le contrôle budgétaire, il y a toujours ces 3 causes. Que ce soit pour le CA, les matières, la main d'œuvre ou les charges d'atelier : <strong>prix, quantité/efficacité, volume</strong>. Rien d'autre. Le reste c'est de la traduction mathématique.
+  </div>
+
+  <div class="sep"></div>
+  <h2>Babylamp en 30 secondes</h2>
+
+  <div class="card">
+    <p>Babylamp fabrique des lampes pour chambres d'enfants. Elle prévoyait un résultat de <strong>101 600 F</strong>. Le résultat réel est <strong>65 960 F</strong>.</p>
+    <div class="flow" style="margin-top:14px">
+      <div class="box-green">Résultat prévu<br><strong>101 600 F</strong></div>
+      <div class="arr">→</div>
+      <div class="box-red">Résultat réel<br><strong>65 960 F</strong></div>
+      <div class="arr">→</div>
+      <div class="box" style="border-color:#e53e3e;color:#9b2c2c">Écart<br><strong>−35 640 F</strong></div>
+    </div>
+    <p style="margin-top:14px">Les 6 questions de l'examen = trouver pourquoi ces <strong>35 640 F ont disparu</strong>, poste par poste.</p>
+  </div>
+</div>
+
+<!-- ===== PAGE B ===== -->
+<div id="pb" class="pg">
+  <div class="hero">
+    <div class="big">Les 3 causes universelles</div>
+    <div class="sub">Comprends ce schéma et tu peux tout reconstruire</div>
+  </div>
+
+  <h2>Le schéma mental à mémoriser</h2>
+  <div class="card">
+    <p>La règle est toujours la même : on va du plus "réel" au plus "prévu".</p>
+    <div class="step" style="margin-top:14px">
+      <div class="num">1</div>
+      <div>
+        <strong>Isoler l'effet PRIX</strong><br>
+        <span style="color:#718096">(Prix réel − Prix prévu) × Quantité réelle</span><br>
+        <span style="font-size:12px;color:#a0aec0">On multiplie par la quantité réelle : c'est ce qui a vraiment été consommé/vendu</span>
+      </div>
+    </div>
+    <div class="step">
+      <div class="num">2</div>
+      <div>
+        <strong>Isoler l'effet EFFICACITÉ / QUANTITÉ</strong><br>
+        <span style="color:#718096">(Quantité réelle/unité − Quantité prévue/unité) × Prix prévu × Volume réel</span><br>
+        <span style="font-size:12px;color:#a0aec0">On prend le prix prévu pour ne pas mélanger avec l'effet prix</span>
+      </div>
+    </div>
+    <div class="step">
+      <div class="num">3</div>
+      <div>
+        <strong>Isoler l'effet VOLUME</strong><br>
+        <span style="color:#718096">(Volume réel − Volume prévu) × Quantité prévue × Prix prévu</span><br>
+        <span style="font-size:12px;color:#a0aec0">Tout au prévu : on mesure juste l'impact de produire/vendre plus ou moins</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="insight">
+    <strong>Pourquoi cette logique ?</strong> On veut isoler UNE cause à la fois pour savoir QUI est responsable. Le service commercial est responsable du prix et du volume de ventes. La production est responsable de l'efficacité. La décomposition attribue clairement la responsabilité à chaque acteur.
+  </div>
+
+  <div class="sep"></div>
+  <h2>Les 3 causes appliquées à chaque poste</h2>
+
+  <table>
+    <tr>
+      <th>Poste</th>
+      <th><span class="tag tag-p">Cause Prix</span></th>
+      <th><span class="tag tag-q">Cause Efficacité</span></th>
+      <th><span class="tag tag-v">Cause Volume</span></th>
+    </tr>
+    <tr>
+      <td><strong>CA</strong></td>
+      <td>(Pr−Pp) × Vr</td>
+      <td style="color:#a0aec0;font-style:italic">— (pas de norme d'efficacité pour les ventes)</td>
+      <td>(Vr−Vp) × Pp</td>
+    </tr>
+    <tr>
+      <td><strong>Composants</strong></td>
+      <td>(Pr−Pp) × qr × Vr</td>
+      <td>(qr−qp) × Pp × Vr</td>
+      <td>(Vr−Vp) × qp × Pp</td>
+    </tr>
+    <tr>
+      <td><strong>MOD</strong></td>
+      <td>(Cur−Cup) × Ar</td>
+      <td>(Ar−Hs) × Cup</td>
+      <td>(Hs−Ap) × Cup</td>
+    </tr>
+    <tr>
+      <td><strong>CI (charges d'atelier)</strong></td>
+      <td colspan="3" style="color:#718096;font-style:italic">4 niveaux car les charges fixes créent un biais — voir onglet ④</td>
+    </tr>
+  </table>
+
+  <div class="sep"></div>
+  <h2>Comment lire FAV ou DEF ?</h2>
+  <div class="grid2">
+    <div class="card">
+      <h3>Pour le CA (revenu)</h3>
+      <p>Positif = <span class="fav">FAVORABLE</span> (on a plus gagné)<br>
+      Négatif = <span class="def">DÉFAVORABLE</span></p>
+    </div>
+    <div class="card">
+      <h3>Pour les coûts (dépenses)</h3>
+      <p>Positif = <span class="def">DÉFAVORABLE</span> (on a trop dépensé)<br>
+      Négatif = <span class="fav">FAVORABLE</span></p>
+    </div>
+  </div>
+
+  <div class="card-yellow" style="margin-top:8px">
+    <strong>⚠ Le seul vrai piège de l'examen :</strong><br>
+    Pour le <strong>CA</strong> → Vr = ventes réelles = <strong>9 080 lampes</strong><br>
+    Pour les <strong>coûts</strong> → Vr = production réelle = <strong>9 000 lampes</strong><br>
+    C'est la même lettre mais pas le même chiffre. Ne jamais confondre.
+  </div>
+</div>
+
+<!-- ===== PAGE C ===== -->
+<div id="pc" class="pg">
+  <div class="hero">
+    <div class="big">Babylamp — pas à pas</div>
+    <div class="sub">Chaque question comme une investigation : pourquoi l'écart existe ?</div>
+  </div>
+
+  <h2>Étape 0 — Extraire les données cachées</h2>
+  <div class="card-yellow">
+    <p>Ces valeurs <strong>ne sont pas données directement</strong> dans l'énoncé. Calcule-les en premier, avant de faire quoi que ce soit d'autre :</p>
+    <div class="fm" style="margin-top:10px">
+CA HT réel      = 947 952 TTC ÷ 1,20          = <span class="g">789 960 F</span><br>
+Ventes réelles  = SI 500 + Prod. 9 000 − SF 420 = <span class="g">9 080 lampes</span><br>
+Prix réel (Pr)  = 789 960 ÷ 9 080              = <span class="g">87 F/lampe</span><br>
+Taux MOD réel   = 75 F/h × 1,04                = <span class="g">78 F/h</span><br>
+Heures réelles  = 296 400 ÷ 78                 = <span class="g">3 800 h</span><br>
+Prix composant  = 181 600 ÷ (1,1 × 9 000)      = <span class="g">18,34 F/m</span><br>
+Heures std (Hs) = (4 000 ÷ 8 800) × 9 000      = <span class="g">4 090,9 h</span>
+    </div>
+  </div>
+
+  <div class="sep"></div>
+  <h2>Q1 — Budget comparatif</h2>
+  <table>
+    <tr><th>Élément</th><th>Prévu</th><th>Réalisé</th><th>Écart</th><th></th></tr>
+    <tr><td>CA HT</td><td>792 000</td><td>789 960</td><td>−2 040</td><td><span class="def">DEF</span></td></tr>
+    <tr><td>Composants</td><td>158 400</td><td>181 600</td><td>+23 200</td><td><span class="def">DEF</span></td></tr>
+    <tr><td>Main d'œuvre</td><td>300 000</td><td>296 400</td><td>−3 600</td><td><span class="fav">FAV</span></td></tr>
+    <tr><td>Charges d'atelier</td><td>180 000</td><td>190 000</td><td>+10 000</td><td><span class="def">DEF</span></td></tr>
+    <tr class="tr-tot"><td>Coût de production</td><td>638 400</td><td>668 000</td><td>+29 600</td><td><span class="def">DEF</span></td></tr>
+    <tr class="tr-tot"><td>Marge brute</td><td>153 600</td><td>121 960</td><td>−31 640</td><td><span class="def">DEF</span></td></tr>
+    <tr><td>Frais généraux</td><td>52 000</td><td>56 000</td><td>+4 000</td><td><span class="def">DEF</span></td></tr>
+    <tr class="tr-tot"><td><strong>RÉSULTAT</strong></td><td><strong>101 600</strong></td><td><strong>65 960</strong></td><td><strong>−35 640</strong></td><td><span class="def">DEF</span></td></tr>
+  </table>
+
+  <div class="sep"></div>
+  <h2>Q2 — Investigation : Écart sur CA (−2 040 F DEF)</h2>
+  <p>Vr = <strong>9 080</strong> (ventes) · Vp = 8 800 · Pr = 87 · Pp = 90</p>
+
+  <div class="cause cause-p">
+    <h4>🔴 Cause Prix : le prix de vente a baissé</h4>
+    <div class="fm">(87 − 90) × 9 080 = −3 × 9 080 = <span class="r">−27 240 F</span> → DEF</div>
+    <p style="font-size:13px">On a vendu 3 F moins cher par lampe. Sur 9 080 lampes, ça fait beaucoup.</p>
+  </div>
+  <div class="cause cause-v">
+    <h4>🟢 Cause Volume : on a vendu plus de lampes</h4>
+    <div class="fm">(9 080 − 8 800) × 90 = 280 × 90 = <span class="g">+25 200 F</span> → FAV</div>
+    <p style="font-size:13px">280 lampes de plus, valorisées au prix prévu (pas au réel).</p>
+  </div>
+  <div class="card-green">Total = −27 240 + 25 200 = <strong>−2 040 F</strong> <span class="def">DEF</span> ✓ &nbsp;|&nbsp; Le gain de volume n'a pas compensé la baisse de prix.</div>
+
+  <div class="sep"></div>
+  <h2>Q3 — Investigation : Écart sur Composants (+23 200 F DEF)</h2>
+  <p>Vr = <strong>9 000</strong> (production) · qp = 1 m/lampe · qr = 1,1 m/lampe · Pp = 18 · Pr = 18,34</p>
+
+  <div class="cause cause-p">
+    <h4>🔴 Cause Prix : la matière était légèrement plus chère</h4>
+    <div class="fm">(18,34 − 18) × 9 900* = 0,34 × 9 900 = <span class="r">+3 400 F</span> → DEF</div>
+    <p style="font-size:12px">*9 900 = quantité totale réelle = 1,1 × 9 000</p>
+  </div>
+  <div class="cause cause-q">
+    <h4>🔵 Cause Efficacité : on consomme 10% de matière de trop par lampe ⚠ (cause principale)</h4>
+    <div class="fm">(1,1 − 1) × 18 × 9 000 = 0,1 × 162 000 = <span class="r">+16 200 F</span> → DEF</div>
+    <p style="font-size:13px">La norme est 1 m/lampe. On consomme 1,1 m. Cause probable : rebuts, chutes, gaspillage.</p>
+  </div>
+  <div class="cause cause-v">
+    <h4>🟢 Cause Volume : on a produit 200 lampes de plus</h4>
+    <div class="fm">(9 000 − 8 800) × 1 × 18 = 200 × 18 = <span class="r">+3 600 F</span> → DEF</div>
+    <p style="font-size:13px">Surproduction normale → on devait acheter plus de matière.</p>
+  </div>
+  <div class="card-green">Total = 3 400 + 16 200 + 3 600 = <strong>+23 200 F</strong> <span class="def">DEF</span> ✓</div>
+
+  <div class="sep"></div>
+  <h2>Q4 — Investigation : Écart sur MOD (−3 600 F FAV)</h2>
+  <p>Vr = <strong>9 000</strong> · Cup = 75 · Cur = 78 · Ar = 3 800h · Hs = 4 090,9h · Ap = 4 000h</p>
+
+  <div class="cause cause-p">
+    <h4>🔴 Cause Prix (taux) : l'heure de travail coûte plus cher (+4%)</h4>
+    <div class="fm">(78 − 75) × 3 800 = 3 × 3 800 = <span class="r">+11 400 F</span> → DEF</div>
+  </div>
+  <div class="cause cause-q">
+    <h4>🔵 Cause Efficacité (temps) : les ouvriers ont été plus rapides ★</h4>
+    <div class="fm">(3 800 − 4 090,9) × 75 = −290,9 × 75 = <span class="g">−21 818 F</span> → FAV</div>
+    <p style="font-size:13px">La norme exigeait 4 090,9h pour 9 000 lampes. On l'a fait en 3 800h → gain de 291h !</p>
+  </div>
+  <div class="cause cause-v">
+    <h4>🟢 Cause Volume : surproduction de 200 lampes</h4>
+    <div class="fm">(4 090,9 − 4 000) × 75 = 90,9 × 75 = <span class="r">+6 818 F</span> → DEF</div>
+  </div>
+  <div class="card-green">Total = 11 400 − 21 818 + 6 818 = <strong>−3 600 F</strong> <span class="fav">FAV</span> ✓ &nbsp;|&nbsp; Le gain de productivité compense la hausse de taux.</div>
+</div>
+
+<!-- ===== PAGE D ===== -->
+<div id="pd" class="pg">
+  <div class="hero">
+    <div class="big">Charges d'atelier — pourquoi 4 niveaux ?</div>
+    <div class="sub">C'est le seul poste vraiment différent. Voilà pourquoi.</div>
+  </div>
+
+  <h2>Le problème spécifique aux charges fixes</h2>
+  <div class="card-blue">
+    <p>Pour les composants et la MOD, tout est variable : 2× plus de production = 2× plus de dépenses. Simple.</p>
+    <br>
+    <p>Mais l'atelier a des <strong>charges fixes</strong> (loyer, amortissement machines…) qui ne changent pas avec le volume. Si tu travailles moins d'heures que prévu, tu "récupères" moins de charges fixes → une partie reste non absorbée. Ce phénomène s'appelle <strong>mali d'imputation</strong> et mérite un écart dédié.</p>
+    <br>
+    <p>D'où le 4e niveau : <strong>Budget + Activité + Rendement + Volume</strong>.</p>
+  </div>
+
+  <div class="sep"></div>
+  <h2>Visualise les 4 niveaux comme une échelle descendante</h2>
+
+  <div class="level l1">
+    <strong>190 000 F</strong> — Ce qu'on a réellement dépensé (charges réelles)
+    <div class="level-lbl ecart-def" style="position:static;transform:none;display:inline-block;margin-left:8px">Cr</div>
+  </div>
+  <div class="ecart-lbl ecart-def">↕ E/Budget = +15 000 DEF : les charges variables réelles (110 000 F) dépassent la norme (25×3800 = 95 000 F)</div>
+  <div class="level l2">
+    <strong>175 000 F</strong> — Budget flexible : ce qu'on aurait dû dépenser pour 3 800h<br>
+    <span style="font-size:12px;color:#718096">= Charges fixes prévues (80 000) + CVu prévu × Heures réelles (25 × 3 800 = 95 000)</span>
+  </div>
+  <div class="ecart-lbl ecart-def">↕ E/Activité = +4 000 DEF : on a travaillé 3 800h au lieu de 4 000h → 200h manquantes × 20 F de CF/h = 4 000 F de charges fixes non absorbées</div>
+  <div class="level l3">
+    <strong>171 000 F</strong> — Ce qu'on a imputé au taux standard pour 3 800h réelles<br>
+    <span style="font-size:12px;color:#718096">= CUOp (45 F/h) × Heures réelles (3 800h)</span>
+  </div>
+  <div class="ecart-lbl ecart-fav">↕ E/Rendement = −13 091 FAV : avec 3 800h on a produit plus que la norme ne l'exigeait → même raisonnement que l'E/Temps en MOD</div>
+  <div class="level l4">
+    <strong>184 091 F</strong> — Ce qu'on aurait dû imputer pour les 9 000 lampes selon la norme<br>
+    <span style="font-size:12px;color:#718096">= CUOp (45 F/h) × Heures standard (4 090,9h)</span>
+  </div>
+  <div class="ecart-lbl ecart-def">↕ E/Volume = +4 091 DEF : on a produit 200 lampes de plus que prévu → coût supplémentaire mécanique</div>
+  <div class="level l5">
+    <strong>180 000 F</strong> — Le budget prévu pour la production prévue (8 800 lampes)<br>
+    <span style="font-size:12px;color:#718096">= CUOp (45 F/h) × Activité prévue (4 000h)</span>
+  </div>
+
+  <div class="card-green" style="margin-top:14px">
+    <strong>Total = 190 000 − 180 000 = +10 000 F</strong> <span class="def">DEF</span> ✓<br>
+    Vérification : 15 000 + 4 000 − 13 091 + 4 091 = <strong>10 000</strong> ✓
+  </div>
+
+  <div class="sep"></div>
+  <h2>Les 4 questions que posent les 4 écarts</h2>
+  <div class="card">
+    <div class="step">
+      <div class="num" style="background:#e53e3e">1</div>
+      <div><strong>E/Budget :</strong> "As-tu dépensé ce que tu aurais dû pour ces heures ?" → +15 000 DEF : charges variables par heure trop élevées (29 F/h réel vs 25 F/h prévu)</div>
+    </div>
+    <div class="step">
+      <div class="num" style="background:#d97706">2</div>
+      <div><strong>E/Activité :</strong> "As-tu travaillé le nombre d'heures prévu ?" → +4 000 DEF : sous-activité de 200h → mali d'imputation des charges fixes</div>
+    </div>
+    <div class="step">
+      <div class="num" style="background:#38a169">3</div>
+      <div><strong>E/Rendement :</strong> "Ces heures ont-elles été productives ?" → −13 091 FAV : on a produit plus de lampes par heure que prévu</div>
+    </div>
+    <div class="step">
+      <div class="num" style="background:#3182ce">4</div>
+      <div><strong>E/Volume :</strong> "As-tu produit plus ou moins que prévu ?" → +4 091 DEF : 200 lampes de plus → coût additionnel normal</div>
+    </div>
+  </div>
+
+  <div class="insight">
+    <strong>Note :</strong> L'E/Rendement et l'E/Temps de MOD racontent la même histoire (les ouvriers sont efficaces) mais mesurés avec des taux différents. E/Temps = −290,9h × 75 F/h (taux MOD). E/Rendement = −290,9h × 45 F/h (taux CI). La différence d'heures est identique.
+  </div>
+</div>
+
+<!-- ===== PAGE E ===== -->
+<div id="pe" class="pg">
+  <div class="hero">
+    <div class="big">BSC — Balanced Scorecard</div>
+    <div class="sub">Dossier 2 · Société Boutique · 4 questions</div>
+  </div>
+
+  <h2>C'est quoi le BSC en 2 phrases ?</h2>
+  <div class="card-blue">
+    <p>Une entreprise ne peut pas se piloter uniquement avec les chiffres financiers — ils arrivent trop tard. Le BSC (Tableau de Bord Prospectif) dit : regarde aussi tes clients, tes processus internes, et tes équipes. Ces 3 autres angles <em>expliquent</em> le financier avant qu'il ne soit trop tard.</p>
+  </div>
+
+  <div class="grid2" style="margin-top:14px">
+    <div class="card"><strong>💰 Axe Financier</strong><br><p style="font-size:13px;margin-top:6px">Est-ce qu'on gagne de l'argent ?</p></div>
+    <div class="card"><strong>👤 Axe Client</strong><br><p style="font-size:13px;margin-top:6px">Nos clients sont-ils satisfaits ?</p></div>
+    <div class="card"><strong>⚙️ Axe Processus internes</strong><br><p style="font-size:13px;margin-top:6px">Nos opérations fonctionnent-elles bien ?</p></div>
+    <div class="card"><strong>📚 Axe Apprentissage & Croissance</strong><br><p style="font-size:13px;margin-top:6px">Nos équipes progressent-elles ?</p></div>
+  </div>
+
+  <div class="sep"></div>
+  <h2>Contexte Boutique (à mémoriser)</h2>
+  <div class="card-yellow">
+    <p>Boutique fabrique des boîtes en carton ondulé. En 2007 :</p>
+    <ul style="margin-top:8px">
+      <li>Le marché n'a <strong>pas changé</strong> en taille totale</li>
+      <li>Les coûts des facteurs (matières, salaires) n'ont <strong>pas changé</strong></li>
+      <li>Boutique a <strong>baissé ses prix de vente</strong></li>
+    </ul>
+    <table style="margin-top:12px">
+      <tr><th>Composante</th><th>Montant</th><th>Sens</th></tr>
+      <tr><td>Croissance</td><td>+60 000 F</td><td><span class="fav">FAV</span></td></tr>
+      <tr><td>Marge unitaire</td><td>−50 000 F</td><td><span class="def">DEF</span></td></tr>
+      <tr><td>Productivité</td><td>+180 000 F</td><td><span class="fav">FAV</span></td></tr>
+      <tr class="tr-tot"><td>Résultat 2007</td><td>1 790 000 F</td><td>vs 1 600 000 en 2006</td></tr>
+    </table>
+  </div>
+
+  <div class="sep"></div>
+  <h2>Q1 — Différenciation ou cost leadership ?</h2>
+  <div class="grid2">
+    <div class="card-red">
+      <h3>Différenciation</h3>
+      <p style="font-size:13px">Mon produit est unique / meilleur → je charge un <strong>prix plus élevé</strong><br>Exemples : Apple, Louis Vuitton</p>
+    </div>
+    <div class="card-green">
+      <h3>Cost leadership (domination par les coûts)</h3>
+      <p style="font-size:13px">Je fais pareil mais <strong>moins cher</strong> → je prends des parts de marché par le prix<br>Exemples : Primark, distributeurs</p>
+    </div>
+  </div>
+  <div class="card-blue" style="margin-top:10px">
+    <strong>Réponse :</strong> Boutique a <strong>baissé ses prix</strong> → <strong>cost leadership</strong>. Simple.<br>
+    Le FCS mentionné "progrès continu des processus" confirme : l'objectif est de produire plus efficacement pour rester moins cher que les concurrents.
+  </div>
+
+  <div class="sep"></div>
+  <h2>Q2 — 2 indicateurs par axe</h2>
+  <table>
+    <tr><th>Axe</th><th>Indicateur 1</th><th>Indicateur 2</th></tr>
+    <tr><td><strong>Financier</strong></td><td>Croissance du CA (%)</td><td>Marge d'exploitation</td></tr>
+    <tr><td><strong>Client</strong></td><td>Part de marché (↑ = objectif)</td><td>Taux de livraison à temps</td></tr>
+    <tr><td><strong>Processus internes</strong></td><td>Coût de production par boîte</td><td>Taux de rebut / défauts</td></tr>
+    <tr><td><strong>Apprentissage</strong></td><td>Satisfaction des salariés</td><td>Taux de rotation du personnel</td></tr>
+  </table>
+
+  <div class="sep"></div>
+  <h2>Q3 — La progression du résultat est-elle cohérente ?</h2>
+  <div class="card-green">
+    <p><strong>OUI, parfaitement cohérente</strong> avec le cost leadership :</p>
+    <ul style="margin-top:10px">
+      <li><strong>Croissance +60 000 FAV</strong> → Boutique gagne des parts de marché grâce aux prix bas. Le marché total n'ayant pas bougé, c'est bien un gain de parts. ✅ Cohérent.</li>
+      <li><strong>Marge unitaire −50 000 DEF</strong> → Normal : on a volontairement baissé les prix → marge par boîte réduite. C'est le prix à payer pour gagner en volume. ✅ Cohérent (c'est voulu).</li>
+      <li><strong>Productivité +180 000 FAV</strong> → Les améliorations de processus (FCS) génèrent des économies qui compensent largement la perte de marge. ✅ Cohérent.</li>
+    </ul>
+    <p style="margin-top:10px">Net : +190 000 F de résultat en plus. La stratégie produit ses effets.</p>
+  </div>
+
+  <div class="sep"></div>
+  <h2>Q4 — Composante productivité : variables ou fixes ?</h2>
+  <div class="card">
+    <h3>Définition simple</h3>
+    <p>La productivité = produire la même chose avec moins de ressources (ou plus avec les mêmes ressources), <strong>à prix des ressources constant</strong>. Puisque les coûts des facteurs n'ont pas changé en 2007, tout le gain de 180 000 F vient d'une meilleure utilisation des inputs.</p>
+    <div class="sep"></div>
+    <h3>Réponse : les deux types</h3>
+    <ul>
+      <li><strong>Coûts variables :</strong> moins de matières ou d'heures de travail par boîte → réduction directe du coût variable unitaire → économies proportionnelles au volume</li>
+      <li><strong>Coûts fixes :</strong> si on produit plus avec la même infrastructure → les charges fixes sont mieux amorties → coût fixe unitaire diminue</li>
+    </ul>
+    <div class="card-green" style="margin-top:12px">
+      <strong>Formulation à écrire sur la copie :</strong><br>
+      La composante productivité peut représenter des économies sur les <strong>coûts variables</strong> (réduction des quantités d'inputs par unité) ET sur les <strong>coûts fixes</strong> (meilleure absorption via un volume produit plus élevé). Elle ne dépend pas des variations de prix des facteurs — uniquement de l'efficience dans leur utilisation.
+    </div>
+  </div>
+</div>
+
+</div><!-- /content -->
+
+<script>
+function go(id, btn) {
+  document.querySelectorAll('.pg').forEach(p => p.classList.remove('on'));
+  document.querySelectorAll('.nav button').forEach(b => b.classList.remove('on'));
+  document.getElementById('p' + id).classList.add('on');
+  btn.classList.add('on');
+  window.scrollTo(0, 0);
+}
+</script>
+</body>
+</html>
